@@ -17,7 +17,11 @@ Bir ERP'nin küçük bir parçasında karşılaşılan temel konuları içerir:
 - **Raporlama:** SQL view, stored procedure ve LINQ ile raporlar, CSV dışa aktarma
 - **Entegrasyon:** ERP'den gelen CSV dosyasını doğrulayıp içe aktarma, hatalı satırları raporlama
 
-Tüm veriler (firma adları, ürünler, markalar, vergi numaraları) **uydurmadır**; gerçek bir kişi veya firmayla ilgisi yoktur.
+> [!NOTE]
+> **Projedeki ve ekran görüntülerindeki bütün veriler sahtedir.** Bayi adları, telefon numaraları,
+> vergi numaraları, ürünler, markalar, fiyatlar ve siparişler deneme amacıyla uydurulmuştur
+> (`database/03_seed_data.sql`). Gerçek bir kişi veya firmayla ilgisi yoktur; olası bir isim
+> veya numara benzerliği tesadüftür.
 
 ## Özellikler
 
@@ -31,6 +35,8 @@ Tüm veriler (firma adları, ürünler, markalar, vergi numaraları) **uydurmad�
 | **ERP İçe Aktarma** | ERP'nin verdiği CSV dosyasından ürün ekleme/güncelleme. Geçerli satırlar alınır, hatalı satırlar satır numarası ve sebebiyle listelenir. |
 
 ## Ekran görüntüleri
+
+*Görüntülerdeki firma, ürün, telefon ve tutar bilgileri sahte örnek verilerdir.*
 
 | | |
 |---|---|
