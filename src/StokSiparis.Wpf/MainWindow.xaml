@@ -3,10 +3,48 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:StokSiparis.Wpf"
+        xmlns:views="clr-namespace:StokSiparis.Wpf.Views"
+        xmlns:vm="clr-namespace:StokSiparis.Wpf.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="Stok ve Sipariş Takip"
+        Width="1320" Height="800" MinWidth="1100" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13">
 
-    </Grid>
+    <DockPanel>
+        <!-- Üst başlık -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource AccentBrush}" Padding="16,10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Foreground="#D6E4F5" VerticalAlignment="Center"
+                           Text="{Binding ApiAddress, StringFormat='API: {0}'}"/>
+                <StackPanel>
+                    <TextBlock Text="Stok ve Sipariş Takip" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+                    <TextBlock Text="Bilgisayar donanımı dağıtımı — kurum içi uygulama" Foreground="#D6E4F5"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Sekmeler: her sekmenin DataContext'i kendi ViewModel'i -->
+        <TabControl Margin="8" Padding="10" SelectedIndex="{Binding SelectedTabIndex}">
+            <TabItem Header="  Ürünler  ">
+                <views:ProductsView DataContext="{Binding Products}"/>
+            </TabItem>
+            <TabItem Header="  Bayiler  ">
+                <views:DealersView DataContext="{Binding Dealers}"/>
+            </TabItem>
+            <TabItem Header="  Yeni Sipariş  ">
+                <views:NewOrderView DataContext="{Binding NewOrder}"/>
+            </TabItem>
+            <TabItem Header="  Siparişler  ">
+                <views:OrdersView DataContext="{Binding Orders}"/>
+            </TabItem>
+            <TabItem Header="  Raporlar  ">
+                <views:ReportsView DataContext="{Binding Reports}"/>
+            </TabItem>
+            <TabItem Header="  ERP İçe Aktarma  ">
+                <views:ImportView DataContext="{Binding Import}"/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>

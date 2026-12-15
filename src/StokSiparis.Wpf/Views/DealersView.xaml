@@ -1,0 +1,86 @@
+<UserControl x:Class="StokSiparis.Wpf.Views.DealersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:StokSiparis.Wpf.Views"
+             xmlns:vm="clr-namespace:StokSiparis.Wpf.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:DealersViewModel}">
+    <DockPanel>
+        <views:StatusBanner DockPanel.Dock="Top"/>
+
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <TextBlock Text="Ara:" Style="{StaticResource FormLabel}" Margin="0,0,8,0"/>
+            <Button DockPanel.Dock="Right" Content="Yeni Bayi" Command="{Binding NewDealerCommand}"/>
+            <CheckBox DockPanel.Dock="Right" Content="Pasifleri de göster" VerticalAlignment="Center" Margin="0,0,12,0"
+                      IsChecked="{Binding IncludeInactive}" Command="{Binding SearchCommand}"/>
+            <Button DockPanel.Dock="Right" Content="Ara" Command="{Binding SearchCommand}"/>
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"
+                     ToolTip="Ad, şehir veya vergi numarasında arar">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding SearchCommand}"/>
+                </TextBox.InputBindings>
+            </TextBox>
+        </DockPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="370"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid ItemsSource="{Binding Dealers}" SelectedItem="{Binding SelectedDealer}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                <Setter Property="Foreground" Value="#98A2B3"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Bayi Adı" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Şehir" Binding="{Binding City}" Width="110"/>
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Phone}" Width="130"/>
+                    <DataGridTextColumn Header="Vergi No" Binding="{Binding TaxNumber}" Width="110"/>
+                    <DataGridCheckBoxColumn Header="Aktif" Binding="{Binding IsActive}" Width="50"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <GroupBox Grid.Column="2" Header="{Binding EditorTitle}" VerticalAlignment="Top">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Bayi adı" Style="{StaticResource FormLabel}"/>
+                    <TextBox Grid.Column="1" Text="{Binding Name}" Style="{StaticResource FormInput}" MaxLength="200"/>
+
+                    <TextBlock Grid.Row="1" Text="Şehir" Style="{StaticResource FormLabel}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding City}" Style="{StaticResource FormInput}" MaxLength="50"/>
+
+                    <TextBlock Grid.Row="2" Text="Telefon" Style="{StaticResource FormLabel}"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Phone}" Style="{StaticResource FormInput}" MaxLength="20"/>
+
+                    <TextBlock Grid.Row="3" Text="Vergi no" Style="{StaticResource FormLabel}"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding TaxNumber}" Style="{StaticResource FormInput}" MaxLength="11"
+                             ToolTip="10 haneli vergi no veya 11 haneli TC kimlik no"/>
+
+                    <CheckBox Grid.Row="4" Grid.Column="1" Content="Aktif" IsChecked="{Binding IsActive}" Margin="0,2,0,8"/>
+
+                    <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal">
+                        <Button Content="Kaydet" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"/>
+                        <Button Content="Sil" Command="{Binding DeleteCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</UserControl>

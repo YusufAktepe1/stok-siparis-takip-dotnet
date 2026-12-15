@@ -1,9 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\StokSiparis.Contracts\StokSiparis.Contracts.csproj" />
-  </ItemGroup>
-
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -11,5 +7,22 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- API ile ortak DTO'lar: aynı sınıfları iki tarafta tekrar yazmıyoruz -->
+    <ProjectReference Include="..\StokSiparis.Contracts\StokSiparis.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MVVM yardımcıları: [ObservableProperty], [RelayCommand] (MIT lisanslı, ücretsiz) -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="StokSiparis.Contracts" />
+    <!-- WPF projelerinde System.IO otomatik eklenmez (System.IO.Path ile WPF'in Path şekli çakışmasın diye).
+         Biz XAML dışındaki kodda dosya işlemi yaptığımız için açıkça ekliyoruz. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
 
 </Project>

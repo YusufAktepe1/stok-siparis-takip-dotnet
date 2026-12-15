@@ -1,0 +1,17 @@
+<UserControl x:Class="StokSiparis.Wpf.Views.StatusBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Her sekmenin üstündeki ortak mesaj alanı. DataContext: o sekmenin ViewModel'i (ViewModelBase) -->
+    <StackPanel>
+        <Border Style="{StaticResource ErrorBanner}"
+                Visibility="{Binding ErrorMessage, Converter={StaticResource EmptyToCollapsed}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap"/>
+        </Border>
+        <Border Style="{StaticResource InfoBanner}"
+                Visibility="{Binding InfoMessage, Converter={StaticResource EmptyToCollapsed}}">
+            <TextBlock Text="{Binding InfoMessage}" Foreground="{StaticResource InfoBrush}" TextWrapping="Wrap"/>
+        </Border>
+        <ProgressBar IsIndeterminate="True" Height="3" Margin="0,0,0,6"
+                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,74 @@
+<UserControl x:Class="StokSiparis.Wpf.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:StokSiparis.Wpf.Views"
+             xmlns:vm="clr-namespace:StokSiparis.Wpf.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:ImportViewModel}">
+    <DockPanel>
+        <views:StatusBanner DockPanel.Dock="Top"/>
+
+        <GroupBox DockPanel.Dock="Top" Header="ERP'den Ürün Listesi İçe Aktar">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" Foreground="#475467">
+                    ERP sisteminin dışa aktardığı CSV dosyasını seçin. Geçerli satırlar eklenir veya güncellenir
+                    (aynı kodlu ürün varsa), hatalı satırlar aşağıda satır numarasıyla listelenir.
+                    Stok miktarlarına dokunulmaz.
+                </TextBlock>
+                <TextBlock Margin="0,0,0,8">
+                    <Run Text="Beklenen biçim:" Foreground="#475467"/>
+                    <Run Text="{Binding ExpectedFormat, Mode=OneWay}" FontFamily="Consolas"/>
+                    <Run Text="  (ayırıcı ; — fiyatlar Türkçe biçimde, ör. 1.249,90)" Foreground="#475467"/>
+                </TextBlock>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="İçe Aktar" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding ImportCommand}" Margin="0"/>
+                    <Button DockPanel.Dock="Right" Content="Dosya Seç..." Command="{Binding BrowseCommand}"/>
+                    <TextBox Text="{Binding FilePath}" IsReadOnly="True" Margin="0,0,8,0"/>
+                </DockPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Sonuç özeti -->
+        <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,8"
+                     Visibility="{Binding Result, Converter={StaticResource EmptyToCollapsed}}">
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Okunan satır" Foreground="#475467"/>
+                    <TextBlock Text="{Binding Result.TotalRows}" FontSize="22" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Eklenen ürün" Foreground="#475467"/>
+                    <TextBlock Text="{Binding Result.Added}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource InfoBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Güncellenen ürün" Foreground="#475467"/>
+                    <TextBlock Text="{Binding Result.Updated}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="Hatalı satır" Foreground="#475467"/>
+                    <TextBlock Text="{Binding Result.Errors.Count}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Hatalı Satırlar" Style="{StaticResource SectionTitle}"/>
+            <DataGrid ItemsSource="{Binding Errors}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Satır" Binding="{Binding LineNumber}" Width="60"
+                                        ElementStyle="{StaticResource RightAligned}"/>
+                    <DataGridTextColumn Header="Hata" Binding="{Binding Message}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </DockPanel>
+</UserControl>
