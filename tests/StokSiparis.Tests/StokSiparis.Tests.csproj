@@ -16,6 +16,9 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Using Include="StokSiparis.Contracts" />
+    <Using Include="StokSiparis.Core.Entities" />
+    <Using Include="StokSiparis.Core.Exceptions" />
   </ItemGroup>
 
   <ItemGroup>

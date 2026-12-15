@@ -1,3 +1,5 @@
+using StokSiparis.Core.Exceptions;
+
 namespace StokSiparis.Core.Entities;
 
 // Products tablosu
@@ -27,4 +29,22 @@ public class Product
 
     // Hesaplanan özellik: veritabanında sütunu yok, C# tarafında hesaplanır
     public bool IsCritical => StockQuantity <= CriticalStockLevel;
+
+    // Stok girişi: stok yalnızca hareket kaydıyla birlikte değişir (iz bırakmadan değişmez)
+    public StockMovement AddStock(int quantity, string? description, DateTime now)
+    {
+        if (quantity <= 0)
+            throw new BusinessRuleException("Giriş miktarı sıfırdan büyük olmalıdır.");
+
+        StockQuantity += quantity;
+        return new StockMovement
+        {
+            ProductId = Id,
+            Product = this,
+            MovementType = StockMovementType.In,
+            Quantity = quantity,
+            Description = string.IsNullOrWhiteSpace(description) ? "Stok girişi" : description.Trim(),
+            CreatedAt = now
+        };
+    }
 }

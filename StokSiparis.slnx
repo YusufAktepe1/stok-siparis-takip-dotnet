@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/StokSiparis.Api/StokSiparis.Api.csproj" />
+    <Project Path="src/StokSiparis.Contracts/StokSiparis.Contracts.csproj" />
     <Project Path="src/StokSiparis.Core/StokSiparis.Core.csproj" />
     <Project Path="src/StokSiparis.Wpf/StokSiparis.Wpf.csproj" />
   </Folder>
