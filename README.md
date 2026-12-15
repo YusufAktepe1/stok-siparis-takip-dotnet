@@ -1,5 +1,7 @@
 # Stok ve Sipariş Takip Sistemi
 
+[![Testler](https://github.com/YusufAktepe1/stok-siparis-takip-dotnet/actions/workflows/test.yml/badge.svg)](https://github.com/YusufAktepe1/stok-siparis-takip-dotnet/actions/workflows/test.yml)
+
 Bilgisayar donanımı dağıtan bir firma için küçük bir kurum içi **stok ve sipariş takip** uygulaması.
 Bayilerden gelen siparişleri kaydeder, sipariş gönderildiğinde stoğu kendiliğinden düşürür, kritik stoğa
 inen ürünleri gösterir, satış raporlarını Excel'e (CSV) aktarır ve bir ERP sisteminden gelen ürün listesini içe alır.
@@ -242,6 +244,48 @@ powershell -ExecutionPolicy Bypass -File .\docs\ui-akis-testi.ps1
 
 Hatalar standart **ProblemDetails** biçiminde ve Türkçe mesajla döner: 400 (doğrulama / iş kuralı), 404 (bulunamadı),
 409 (stok yetersiz, tekrar eden kayıt, başka kullanıcının değiştirdiği kayıt).
+
+## Nasıl geliştirildi?
+
+Bu proje, yapay zekâ destekli geliştirmenin (Claude Code) nasıl yönetilebileceğini denediğim ilk C# projem.
+Başladığımda C# ve .NET ile hiç çalışmamıştım; Python ve SQL biliyordum.
+
+### İş bölümü
+
+| Ben | Yapay zekâ (Claude Code) |
+|---|---|
+| Projeyi seçtim ve şartnameyi yazdım: varlıklar, iş kuralları, raporlar, ERP benzetimi, katmanlar, test beklentisi ([şartname](docs/sartname.md)) | Şartnameyi adımlara böldü, kodu ve SQL betiklerini yazdı |
+| Çalışma kurallarını koydum: her aşama ayrı commit, yalnız ücretsiz araçlar, uydurma ama gerçekçi veri | Her aşamada derledi, testleri çalıştırdı, API'yi ve arayüzü gerçekten çalıştırarak denedi |
+| Sonucu kontrol ettim; ekran görüntüsündeki dosya yolunun bulanıklaştırılmasını (ve Git geçmişinden silinmesini) ve verilerin sahte olduğunun README'ye yazılmasını istedim | İstenen düzeltmeleri yaptı |
+
+### Aşamalar
+
+Geliştirme aşama aşama ilerledi ve her aşama ayrı bir commit oldu:
+
+1. **Veritabanı:** tablolar, yabancı anahtarlar, CHECK kısıtları, iki view, aylık satış stored procedure'ü, örnek veri
+2. **EF Core:** veritabanı öncelikli eşleme, view ve stored procedure okuma, `RowVersion` ile çakışma kontrolü
+3. **İş kuralları ve testler:** sipariş oluşturma, durum geçişleri, gönderimde stok düşme (ilk 17 xUnit testi)
+4. **Web API:** CRUD, doğrulama, ProblemDetails ile hata yönetimi, Swagger (26 uç nokta isteği gerçek API'de denendi)
+5. **Raporlar ve ERP içe aktarma:** CSV dışa aktarma, hatalı satırları raporlayan CSV içe aktarma
+6. **WPF masaüstü uygulaması:** MVVM ile altı ekran
+7. **Uçtan uca arayüz testi:** uygulamayı kullanıcı gibi kullanan otomatik akış testi ve ekran görüntüleri
+8. **README**
+
+### Doğrulamanın yakaladığı hatalar
+
+Yapay zekânın yazdığı kod ilk seferde kusursuz değildi; aşağıdakiler derleme, test ve gerçek çalıştırma sırasında
+ortaya çıktı ve düzeltildi:
+
+- WPF projesinde eksik `using` yönergeleri yüzünden derleme hataları.
+- Rapor ekranında tutarların İngilizce biçimde (`760,484.50`) görünmesi; WPF'te metin içindeki `Run` öğeleri Türkçe
+  bölge ayarını almıyordu. Hata, ekran görüntüleri kontrol edilirken fark edildi.
+- Otomatik arayüz testinin "Gönder" onay penceresini yakalayamaması; test betiği düzeltildi.
+
+### Sonuç
+
+- 29 birim testi (GitHub Actions ile her değişiklikte çalışır)
+- Uçtan uca arayüz testi: sipariş oluşturma, stok yetersizse gönderimin engellenmesi, ERP içe aktarma
+- Şartnamedeki her madde karşılandı
 
 ---
 
