@@ -1,6 +1,61 @@
-@StokSiparis.Api_HostAddress = http://localhost:5059
+# Visual Studio'da bu dosyayı açıp her isteğin üstündeki "İstek gönder" bağlantısına tıklayarak API'yi deneyebilirsiniz.
+# Önce API'yi çalıştırın (StokSiparis.Api -> F5). Swagger arayüzü: http://localhost:5080/swagger
 
-GET {{StokSiparis.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+@host = http://localhost:5080
 
-###
+### Ürünleri ara
+GET {{host}}/api/products?search=ssd
+
+### Tek ürün
+GET {{host}}/api/products/1
+
+### Yeni ürün (stok 0 ile başlar)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "code": "SSD-NX-2TB",
+  "name": "Nexora NX500 2TB NVMe SSD",
+  "categoryId": 1,
+  "brand": "Nexora",
+  "purchasePrice": 4100,
+  "salePrice": 5299,
+  "criticalStockLevel": 5
+}
+
+### Stok girişi
+POST {{host}}/api/products/1/stock-entries
+Content-Type: application/json
+
+{ "quantity": 20, "description": "Tedarikçi teslimatı" }
+
+### Stok hareketleri
+GET {{host}}/api/products/1/movements
+
+### Bekleyen siparişler
+GET {{host}}/api/orders?status=Pending
+
+### Sipariş detayı
+GET {{host}}/api/orders/17
+
+### Yeni sipariş (fiyatı sunucu belirler)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "dealerId": 1,
+  "note": "Acil teslim",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 5, "quantity": 4 }
+  ]
+}
+
+### Siparişi gönder: 17 numarada stok yetmez -> 409
+PUT {{host}}/api/orders/17/status
+Content-Type: application/json
+
+{ "status": "Shipped" }
+
+### Bayiler
+GET {{host}}/api/dealers
