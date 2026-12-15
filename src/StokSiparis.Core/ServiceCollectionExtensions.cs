@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using StokSiparis.Core.Data;
+using StokSiparis.Core.Import;
 using StokSiparis.Core.Services;
 
 namespace StokSiparis.Core;
@@ -17,6 +18,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ProductService>();
         services.AddScoped<DealerService>();
         services.AddScoped<OrderService>();
+        services.AddScoped<ReportService>();
+        services.AddScoped<ProductImportService>();
         return services;
     }
 }
