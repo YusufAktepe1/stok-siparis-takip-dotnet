@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StokSiparis.Api/StokSiparis.Api.csproj" />
+    <Project Path="src/StokSiparis.Core/StokSiparis.Core.csproj" />
+    <Project Path="src/StokSiparis.Wpf/StokSiparis.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StokSiparis.Tests/StokSiparis.Tests.csproj" />
+  </Folder>
+</Solution>
